@@ -90,6 +90,30 @@ def test_str_method():
     )
 
 
+def test_zero_numeric_fields_survive_export_round_trip():
+    """Preserve explicit zeros and omit unset numeric fields."""
+    date = datetime(2022, 6, 15)
+    original = Investment(
+        date=date,
+        action="CvrShrt",
+        security="SYNTH",
+        price=Decimal("0"),
+        quantity=Decimal("0"),
+        amount=Decimal("0"),
+        commission=Decimal("0"),
+        transfer_amount=Decimal("0"),
+    )
+    round_tripped = Investment.from_string(original.to_qif())
+    assert round_tripped.price == Decimal("0")
+    assert round_tripped.quantity == Decimal("0")
+    assert round_tripped.amount == Decimal("0")
+    assert round_tripped.commission == Decimal("0")
+    assert round_tripped.transfer_amount == Decimal("0")
+
+    empty = Investment.from_string(Investment(date=date).to_qif())
+    assert empty.commission is None
+
+
 def test_to_qif():
     """Test the to_qif method"""
     date = datetime(2022, 1, 1)
