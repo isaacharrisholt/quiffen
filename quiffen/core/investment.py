@@ -86,13 +86,13 @@ class Investment(BaseModel):
             qif += f"N{self.action}\n"
         if self.security:
             qif += f"Y{self.security}\n"
-        if self.price:
+        if self.price is not None:
             qif += f"I{self.price}\n"
-        if self.quantity:
+        if self.quantity is not None:
             qif += f"Q{self.quantity}\n"
         if self.cleared:
             qif += f"C{self.cleared}\n"
-        if self.amount:
+        if self.amount is not None:
             qif += f"T{self.amount}\n"
         if self.memo:
             qif += f"M{self.memo}\n"
@@ -100,9 +100,9 @@ class Investment(BaseModel):
             qif += f"P{self.first_line}\n"
         if self.to_account:
             qif += f"L{self.to_account}\n"
-        if self.transfer_amount:
+        if self.transfer_amount is not None:
             qif += f"${self.transfer_amount}\n"
-        if self.commission:
+        if self.commission is not None:
             qif += f"O{self.commission}\n"
 
         qif += utils.convert_custom_fields_to_qif_string(
